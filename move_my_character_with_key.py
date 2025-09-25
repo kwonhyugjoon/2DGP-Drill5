@@ -46,6 +46,15 @@ while running:
     x += dir_x * 5
     y += dir_y * 5
 
+    if x < 25:
+        x = 25
+    elif x > 775:
+        x = 775
+    if y < 40:
+        y = 40
+    elif y > 560:
+        y = 560
+
     frame = (frame + 1) % 8
 
     clear_canvas()
