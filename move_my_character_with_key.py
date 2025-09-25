@@ -42,8 +42,32 @@ face_dir = 1
 
 while running:
     handle_events()
+
+    x += dir_x * 5
+    y += dir_y * 5
+
+    frame = (frame + 1) % 8
+
     clear_canvas()
     background.draw(400, 300)
+
+    if dir_x > 0:
+        character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    elif dir_x < 0:
+        character.clip_draw(frame * 100, 0, 100, 100, x, y)
+    else:
+        if face_dir == 1:
+            if dir_y != 0:
+                character.clip_draw(frame * 100, 100, 100, 100, x, y)
+            else:
+                character.clip_draw(frame * 100, 300, 100, 100, x, y)
+        else:
+            if dir_y != 0:
+                character.clip_draw(frame * 100, 0, 100, 100, x, y)
+            else:
+                character.clip_draw(frame * 100, 200, 100, 100, x, y)
+
     update_canvas()
+    delay(0.02)
 
 close_canvas()
